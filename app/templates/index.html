@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section py-5" style="background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center text-white">
+                <h1 class="display-3 fw-bold mb-4">
+                    Compare Electronics Prices
+                </h1>
+                <p class="lead mb-4">Find the best deals across Amazon and Flipkart</p>
+                <div class="search-box mb-4">
+                    <div class="input-group input-group-lg">
+                        <input type="text" id="searchInput" class="form-control rounded-start-pill" 
+                               placeholder="Search for electronics (e.g., iPhone 14, Samsung TV)">
+                        <button class="btn btn-warning btn-lg rounded-end-pill px-4" type="button" id="searchButton">
+                            <i class="bi bi-search me-2"></i> Compare Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-n5">
+    <!-- Popular Categories -->
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow rounded-4 category-card" 
+                 onclick="quickSearch('smartphone')">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="category-icon me-3">
+                            <i class="bi bi-phone text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 mb-1">Smartphones</h3>
+                            <p class="text-muted mb-0 small">Compare latest phones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow rounded-4 category-card" 
+                 onclick="quickSearch('laptop')">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="category-icon me-3">
+                            <i class="bi bi-laptop text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 mb-1">Laptops</h3>
+                            <p class="text-muted mb-0 small">Find best deals</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow rounded-4 category-card" 
+                 onclick="quickSearch('tv')">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="category-icon me-3">
+                            <i class="bi bi-tv text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 mb-1">TVs</h3>
+                            <p class="text-muted mb-0 small">Compare smart TVs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow rounded-4 category-card" 
+                 onclick="quickSearch('headphones')">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="category-icon me-3">
+                            <i class="bi bi-headphones text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 mb-1">Audio</h3>
+                            <p class="text-muted mb-0 small">Best headphones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-graph-up-arrow text-primary"></i>
+                        </div>
+                        <h3 class="h5 mb-0">Price History</h3>
+                    </div>
+                    <p class="text-muted mb-0">Track price trends to find the best time to buy</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-shop text-primary"></i>
+                        </div>
+                        <h3 class="h5 mb-0">Compare Stores</h3>
+                    </div>
+                    <p class="text-muted mb-0">Compare prices across major retailers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-lightning-charge text-primary"></i>
+                        </div>
+                        <h3 class="h5 mb-0">Real-Time Prices</h3>
+                    </div>
+                    <p class="text-muted mb-0">Get latest prices instantly</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero-section {
+    margin-top: -1rem;
+    padding-top: 4rem;
+    padding-bottom: 8rem;
+}
+
+.category-card {
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    font-size: 1.5rem;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    font-size: 1.5rem;
+}
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function quickSearch(category) {
+    window.location.href = `/products/search?query=${encodeURIComponent(category)}`;
+}
+
+document.getElementById('searchButton').addEventListener('click', () => {
+    const query = document.getElementById('searchInput').value.trim();
+    if (query) {
+        window.location.href = `/products/search?query=${encodeURIComponent(query)}`;
+    }
+});
+
+document.getElementById('searchInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        const query = e.target.value.trim();
+        if (query) {
+            window.location.href = `/products/search?query=${encodeURIComponent(query)}`;
+        }
+    }
+});
+</script>
+{% endblock %}
