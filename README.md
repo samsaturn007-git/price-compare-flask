@@ -22,8 +22,8 @@ A web application that compares electronics prices across Amazon and Flipkart in
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/samsaturn007-git/price-compare-py.git
-cd price-compare-py
+git clone https://github.com/samsaturn007-git/price-compare-flask.git
+cd price-compare-flask
 ```
 
 2. Create and activate virtual environment:
