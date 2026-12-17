@@ -1,88 +1,33 @@
-# Price Compare
+# PriceTracker · Electronics price comparison
 
-A web application that compares electronics prices across Amazon and Flipkart in real-time. Built with Flask, this application helps users find the best deals on electronics products.
+A Flask prototype for comparing Amazon and Flipkart listings. Search for a device, inspect the price trend and compare results from both stores on a single page.
 
-## Features
+![Example iPhone search with Amazon and Flipkart price history and date range controls](docs/screenshots/price-trends.png)
 
-- Real-time price comparison between Amazon and Flipkart
-- Price history tracking
-- Clean, modern UI
-- Category-based browsing
-- Responsive design
-- Search functionality
+**Simulated data.** The [store adapters](app/products/routes.py) make outbound requests during normal use. The app generates sample listings and price histories locally. The screenshot uses those generators locally. Prices, reviews and changes over time are illustrative.
 
-## Tech Stack
+## Inside a search
 
-- Backend: Flask (Python)
-- Frontend: Bootstrap 5, Chart.js
-- Database: SQLAlchemy
-- Authentication: Flask-Login
+| Request | Responsibility |
+| --- | --- |
+| `GET /products/search` | Render the [comparison interface](app/templates/products/search.html) |
+| `GET /products/api/search?query=iPhone` | Combine the two sets of results into a common format |
+| `GET /products/api/price-history?query=iPhone` | Generate the chart series for each store |
 
-## Setup Instructions
+The [application factory](app/__init__.py) registers separate Flask blueprints for the home page, accounts and products. [SQLAlchemy models](app/models.py) define the persistent records.
 
-1. Clone the repository:
-```bash
-git clone https://github.com/samsaturn007-git/price-compare-flask.git
-cd price-compare-flask
+## Run locally
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+# Set SECRET_KEY to a unique local value
+python -m flask --app run db upgrade
+python -m flask --app run run
 ```
 
-2. Create and activate virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+Open [the comparison page](http://127.0.0.1:5000/products/search). SQLite is the default. Set `DATABASE_URL` to select a different development database. Keep the session key and database connection string out of Git.
 
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-4. Initialize the database:
-```bash
-flask db upgrade
-```
-
-5. Run the application:
-```bash
-python run.py
-```
-
-The application will be available at `http://localhost:5000`
-
-## Project Structure
-
-```
-price-compare-py/
-├── app/
-│   ├── __init__.py
-│   ├── models.py
-│   ├── auth/
-│   │   ├── __init__.py
-│   │   ├── forms.py
-│   │   └── routes.py
-│   ├── main/
-│   │   ├── __init__.py
-│   │   └── routes.py
-│   ├── products/
-│   │   ├── __init__.py
-│   │   ├── forms.py
-│   │   └── routes.py
-│   ├── static/
-│   └── templates/
-├── migrations/
-├── config.py
-├── requirements.txt
-└── run.py
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+The original project documentation identifies the license as MIT. This checkout does not include a separate license file.
